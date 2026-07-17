@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stephen Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:700px;
+height:700px;
+background:#00f5ff33;
+filter:blur(120px);
+top:-250px;
+left:-250px;
+z-index:-1;
+}
+
+body::after{
+content:"";
+position:fixed;
+width:600px;
+height:600px;
+background:#8a2be233;
+filter:blur(120px);
+bottom:-200px;
+right:-200px;
+z-index:-1;
+}
+
+nav{
+position:fixed;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+z-index:999;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:#00f5ff;
+}
+
+nav ul{
+display:flex;
+gap:40px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00f5ff;
+}
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:0 8%;
+}
+
+.hero-content{
+max-width:650px;
+animation:fade 1.5s;
+}
+
+.hero h1{
+font-size:70px;
+line-height:1.1;
+}
+
+.hero h1 span{
+background:linear-gradient(90deg,#00f5ff,#8a2be2);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+margin:25px 0;
+color:#bbb;
+line-height:1.8;
+}
+
+.btns{
+display:flex;
+gap:20px;
+}
+
+.btn{
+padding:15px 35px;
+border-radius:50px;
+text-decoration:none;
+font-weight:600;
+transition:.4s;
+}
+
+.primary{
+background:linear-gradient(90deg,#00f5ff,#8a2be2);
+color:white;
+}
+
+.secondary{
+border:2px solid #00f5ff;
+color:#00f5ff;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 40px rgba(0,245,255,.4);
+}
+
+.hero-image{
+width:clamp(280px,32vw,420px);
+aspect-ratio:1;
+padding:8px;
+border-radius:50%;
+background:linear-gradient(135deg,#00f5ff,#8a2be2);
+overflow:hidden;
+box-shadow:0 20px 50px rgba(0,245,255,.35);
+animation:float 5s ease-in-out infinite;
+}
+
+.hero-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:center 30%;
+border-radius:50%;
+transition:.5s;
+}
+
+.hero-image:hover img{
+transform:scale(1.05);
+}
+
+section{
+padding:100px 8%;
+}
+
+.title{
+font-size:45px;
+text-align:center;
+margin-bottom:60px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:25px;
+transition:.4s;
+border:1px solid rgba(255,255,255,.1);
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 50px rgba(0,245,255,.25);
+}
+
+.card h3{
+margin:20px 0;
+color:#00f5ff;
+}
+
+.skills{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+justify-content:center;
+}
+
+.skill{
+padding:18px 35px;
+background:rgba(255,255,255,.06);
+border-radius:50px;
+transition:.4s;
+}
+
+.skill:hover{
+background:#00f5ff;
+color:black;
+transform:scale(1.1);
+}
+
+.contact{
+text-align:center;
+}
+
+.contact a{
+display:inline-block;
+margin-top:25px;
+padding:15px 35px;
+background:linear-gradient(90deg,#00f5ff,#8a2be2);
+color:white;
+text-decoration:none;
+border-radius:50px;
+}
+
+footer{
+padding:40px;
+text-align:center;
+color:#999;
+}
+
+@keyframes float{
+50%{
+transform:translateY(-20px);
+}
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:900px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+padding-top:100px;
+}
+
+.hero h1{
+font-size:45px;
+}
+
+.hero-image{
+margin:50px 0 0;
+width:280px;
+height:280px;
+}
+
+nav ul{
+display:none;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<nav>
+<div class="logo">JSAP Tech</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Hello, I'm <span>Stephano</span></h1>
+
+<p>
+I'm a creative Full Stack Developer who builds fast, modern websites and web applications with outstanding user interfaces and excellent user experiences.
+</p>
+
+<div class="btns">
+
+<a href="#" class="btn primary">View Work</a>
+
+<a href="#" class="btn secondary">Hire Me</a>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img src="stephen.jpg" alt="Stephano">
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="title">About Me</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Frontend Development</h3>
+<p>Experienced in HTML, CSS, JavaScript, React, Next.js, and modern web animations.</p>
+</div>
+
+<div class="card">
+<h3>Backend Development</h3>
+<p>Skilled in Node.js, PHP, Laravel, Express, and RESTful API development.</p>
+</div>
+
+<div class="card">
+<h3>UI/UX Design</h3>
+<p>Creating premium interfaces using glassmorphism, gradients, and fully responsive layouts.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<h2 class="title">Projects</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Personal Portfolio</h3>
+<p>A professional website designed for personal branding and showcasing skills.</p>
+</div>
+
+<div class="card">
+<h3>Church Management System</h3>
+<p>A complete system for managing church members, attendance, events, and finances.</p>
+<a href="link">View Project</a>
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<h2 class="title">Skills</h2>
+
+<div class="skills">
+
+<div class="skill">HTML5</div>
+<div class="skill">CSS3</div>
+<div class="skill">JavaScript</div>
+<div class="skill">React</div>
+<div class="skill">Node.js</div>
+<div class="skill">Laravel</div>
+<div class="skill">PHP</div>
+<div class="skill">MySQL</div>
+
+</div>
+
+</section>
+
+<section id="contact" class="contact">
+
+<h2 class="title">Let's Work Together</h2>
+
+<p>Email: rojostephano@gmail.com</p>
+<p>Phone: +255 696 995 637</p>
+
+<a href="#">Contact Me</a>
+
+</section>
+
+<footer>
+
+© 2026 JSAP Tech. All Rights Reserved.
+
+</footer>
+
+<script>
+
+const cards = document.querySelectorAll('.card');
+
+const observer = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting){
+
+entry.target.style.opacity = 1;
+entry.target.style.transform = "translateY(0)";
+
+}
+
+});
+
+});
+
+cards.forEach(card => {
+
+card.style.opacity = 0;
+card.style.transform = "translateY(50px)";
+card.style.transition = ".8s";
+observer.observe(card);
+
+});
+
+</script>
+
+</body>
+</html>
